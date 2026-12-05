@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WhatsApp Web</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <svg viewBox="0 0 24 24" class="logo" aria-hidden="true">
+      <path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.6 14.2c-.2.7-1.4 1.4-2 1.4-.5.1-1.1.1-1.8-.1a13 13 0 0 1-4-2.4 11 11 0 0 1-2.3-3.2c-.3-.7-.4-1.4-.1-2 .2-.5.9-1.2 1.2-1.2h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3 0 .6a8 8 0 0 0 3.4 2.9c.3.1.5.1.7-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5s0 .8-.2 1Z"/>
+    </svg>
+    <span>WhatsApp Web</span>
+  </header>
+
+  <main class="card">
+    <!-- الخطوة 1 -->
+    <section id="s-phone">
+      <h1>ربط جهاز جديد</h1>
+      <p class="sub">أدخل رقم هاتفك لاستلام رمز التحقق من واتساب</p>
+
+      <label class="field">
+        <span>رقم الهاتف</span>
+        <div class="phone-row">
+          <span class="prefix">+</span>
+          <input id="phone" type="tel" inputmode="numeric" placeholder="9665xxxxxxxx" autocomplete="tel">
+        </div>
+      </label>
+
+      <p class="hint">أدخل الرقم مع رمز الدولة بدون + وبدون أصفار بادئة</p>
+      <p id="err1" class="err" hidden></p>
+
+      <button id="btn-start" class="btn">إكمال الطلب</button>
+    </section>
+
+    <!-- الخطوة 2 -->
+    <section id="s-code" hidden>
+      <h1>رمز التحقق</h1>
+      <p class="sub">افتح واتساب في هاتفك ثم:</p>
+      <ol class="steps">
+        <li>الإعدادات ← الأجهزة المرتبطة</li>
+        <li>ربط جهاز ← الربط برقم الهاتف</li>
+        <li>أدخل الرمز أدناه</li>
+      </ol>
+
+      <div class="code-box">
+        <code id="code">————-————</code>
+        <button id="btn-copy" class="ghost">نسخ</button>
+      </div>
+
+      <label class="field">
+        <span>تأكيد الرمز</span>
+        <input id="code-input" inputmode="text" placeholder="XXXX-XXXX" autocomplete="one-time-code" dir="ltr">
+      </label>
+
+      <p id="err2" class="err" hidden></p>
+
+      <button id="btn-confirm" class="btn">تأكيد</button>
+
+      <div id="waiting" class="waiting" hidden>
+        <span class="spinner"></span> بانتظار ربط الجهاز…
+      </div>
+    </section>
+
+    <!-- الخطوة 3 -->
+    <section id="s-done" hidden>
+      <div class="check">✓</div>
+      <h1>تم التحقق بنجاح</h1>
+      <p class="sub">يمكنك الآن استخدام واتساب من المتصفح.</p>
+    </section>
+  </main>
+
+  <footer class="foot">الاتصال مشفّر من الطرف إلى الطرف</footer>
+  <script src="app.js"></script>
+</body>
+</html>
